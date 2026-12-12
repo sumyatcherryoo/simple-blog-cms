@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simple Blog & CMS</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="cms-wrapper">
+    <header class="cms-header">
+      <div>
+        <h1>Simple Blog &amp; CMS</h1>
+        <p>Create, edit, filter, and read blog posts with browser Local Storage.</p>
+      </div>
+      <button type="button" id="new-post-btn" class="btn-primary">+ New Post</button>
+    </header>
+
+    <div class="main-layout">
+      <!-- Left: CMS Post Editor -->
+      <aside class="editor-panel">
+        <h2 id="editor-heading">Create New Post</h2>
+        <form id="post-form" class="post-form">
+          <input type="hidden" id="post-id" />
+
+          <label>
+            Post Title
+            <input type="text" id="post-title" placeholder="Enter blog title..." required />
+          </label>
+
+          <div class="two-col">
+            <label>
+              Category
+              <select id="post-category">
+                <option value="Tech">Tech</option>
+                <option value="Study">Study</option>
+                <option value="Coding">Coding</option>
+                <option value="Life">Life</option>
+              </select>
+            </label>
+
+            <label>
+              Status
+              <select id="post-status">
+                <option value="Published">Published</option>
+                <option value="Draft">Draft</option>
+              </select>
+            </label>
+          </div>
+
+          <label>
+            Short Summary
+            <input type="text" id="post-summary" placeholder="Brief 1-2 line preview..." required />
+          </label>
+
+          <label>
+            Article Content
+            <textarea id="post-content" rows="6" placeholder="Write your blog content here..." required></textarea>
+          </label>
+
+          <div class="form-actions">
+            <button type="submit" id="save-post-btn" class="btn-primary">Publish Post</button>
+            <button type="button" id="cancel-btn" class="btn-ghost">Clear</button>
+          </div>
+        </form>
+      </aside>
+
+      <!-- Right: Filter & Blog Feed -->
+      <section class="feed-panel">
+        <div class="feed-controls">
+          <input type="search" id="search-posts" placeholder="Search title, summary, or content..." />
+          <select id="filter-category">
+            <option value="All">All Categories</option>
+            <option value="Tech">Tech</option>
+            <option value="Study">Study</option>
+            <option value="Coding">Coding</option>
+            <option value="Life">Life</option>
+          </select>
+          <select id="filter-status">
+            <option value="All">All Status</option>
+            <option value="Published">Published</option>
+            <option value="Draft">Draft</option>
+          </select>
+        </div>
+
+        <div id="posts-list" class="posts-list"></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Article Reader Modal -->
+  <div id="reader-modal" class="modal hidden" aria-hidden="true">
+    <div class="modal-box">
+      <div class="modal-top">
+        <div class="modal-meta">
+          <span id="reader-category" class="badge"></span>
+          <span id="reader-status" class="badge"></span>
+          <span id="reader-date" class="date-text"></span>
+        </div>
+        <button type="button" id="close-reader" class="close-btn">✕</button>
+      </div>
+      <h2 id="reader-title" class="reader-title"></h2>
+      <div id="reader-body" class="reader-body"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
